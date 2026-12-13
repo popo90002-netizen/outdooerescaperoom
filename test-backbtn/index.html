@@ -1336,11 +1336,30 @@ function rustle(){ // 종이 넘기는 소리 (파일 없이 생성)
     const g=actx.createGain(); g.gain.value=.12; s.connect(f).connect(g).connect(actx.destination); s.start();
   }catch(e){}
 }
+function softKeyBump(){ // 부드러운 키보드 타건음 한 번 (파일 없이 생성)
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume();
+    const dur=.08, len=actx.sampleRate*dur|0, b=actx.createBuffer(1,len,actx.sampleRate), d=b.getChannelData(0);
+    const burstLen=actx.sampleRate*.006|0;
+    for(let i=0;i<len;i++){
+      if(i<burstLen){ const env=.5*(1-Math.cos(Math.PI*i/burstLen)); d[i]=(Math.random()*2-1)*env; }
+      else d[i]=0;
+    }
+    const s=actx.createBufferSource(); s.buffer=b;
+    const bp=actx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=900; bp.Q.value=1.6;
+    const lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200;
+    const g=actx.createGain(); g.gain.value=.45;
+    s.connect(bp).connect(lp).connect(g).connect(actx.destination); s.start();
+  }catch(e){}
+}
+function softKeyClick(){ // 글자 전체 표시(타닥) — 두 번 연타
+  softKeyBump();
+  setTimeout(softKeyBump,70);
+}
 
 /* 탭: 진행 중이면 남은 줄 즉시 표시, 다 나왔으면 다음 장면 */
-let skip=false, waitTap=null;
+let skip=false, waitTap=null, awaitingAdvance=false;
 $('ni-sheet').addEventListener('click',()=>{
-  rustle();
+  if(awaitingAdvance) rustle(); else softKeyClick();
   if(waitTap){ const f=waitTap; waitTap=null; f(); } else skip=true;
 });
 function tapOrTime(ms){ return new Promise(r=>{ const t=setTimeout(()=>{waitTap=null;r(false);},ms); waitTap=()=>{clearTimeout(t);r(true);}; }); }
@@ -1360,6 +1379,7 @@ async function play(){
     const box=$('ni-text'); box.innerHTML='';
     const ps=sc.lines.map(l=>{ const p=document.createElement('p'); if(l.cls) p.className=l.cls; p.textContent=l.t||''; box.appendChild(p); return p; });
     skip=false;
+    awaitingAdvance=false;
     await wait(500);  // 이 사이에 탭해도 skip이 유지되어 바로 전체 표시됨
     for(const p of ps){
       p.classList.add('on');
@@ -1372,6 +1392,7 @@ async function play(){
     const c=$('ni-curl');
     c.classList.add('on');
     const breathT=setTimeout(()=>c.classList.add('breath'),2400);  // 접히는 중에도 탭하면 바로 다음으로
+    awaitingAdvance=true;
     await tapOrTime(HOLD_MS);          // 한번 탭 -> 다음 장면(혹은 인트로 종료)으로
     clearTimeout(breathT);
     c.classList.remove('on','breath');
