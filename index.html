@@ -1555,13 +1555,13 @@ window.NCIIntro={ start(cb){ if(running) return; running=true; onDone=cb||null; 
   <div class="report-field"><div class="report-field-label">약물 명칭</div><input class="report-input" id="rDrug" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-field"><div class="report-field-label">주 재료 ①</div><input class="report-input" id="rMat1" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-field"><div class="report-field-label">주 재료 ②</div><input class="report-input" id="rMat2" placeholder="입력하세요" autocomplete="off"></div>
-  <div class="report-field"><div class="report-field-label">약물 색깔</div><input class="report-input" id="rColor" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-divider"></div>
   <div class="report-section-title">[ 조직 관련 ]</div>
   <div class="report-field"><div class="report-field-label">조직 명칭</div><input class="report-input" id="rOrg" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-field"><div class="report-field-label">히든 심볼</div><input class="report-input" id="rBoss" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-field"><div class="report-field-label">제조 공장</div><input class="report-input" id="rTower" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-field"><div class="report-field-label">도어락 코드</div><input class="report-input" id="rDoorCode" placeholder="입력하세요" autocomplete="off"></div>
+  <div class="report-field"><div class="report-field-label">본거지 주소</div><input class="report-input" id="rAddr" placeholder="입력하세요" autocomplete="off"></div>
   <div class="report-divider"></div>
   <div id="reportResult"></div>
   <div class="report-btn-row">
@@ -1736,7 +1736,7 @@ const files = [
    <button class="script-toggle" onclick="toggleScript('scriptPostbox')">📝 스크립트 보기</button>
    <div class="script-box" id="scriptPostbox">
    <div class="script-line" onclick="seekScriptLine('audioMockPostbox','assets/file02_voice_postbox.mp3',0)"><span class="script-speaker">대진:</span> 아... 그 빨간 우체통 말이야... 거기가... 우리만 아는 통로라니까?</div><br>
-   <div class="script-line" onclick="seekScriptLine('audioMockPostbox','assets/file02_voice_postbox.mp3',6)">막 일 년에 두 번 배달하는 느린 우체통이라고 써있던데.. 또 어디서 본건 있어가지고... ....낭만 챙기기는...</div><br>
+   <div class="script-line" onclick="seekScriptLine('audioMockPostbox','assets/file02_voice_postbox.mp3',6)">막 일 년에 두 번 배달하는 느린 우체통이라고 써있는데.. 또 어디서 본건 있어가지고... ....낭만 챙기기는..</div><br>
    <div class="script-line" onclick="seekScriptLine('audioMockPostbox','assets/file02_voice_postbox.mp3',14)"><span class="script-speaker">세헌:</span> 거기에다가 걔네 조직 이름을 딱 써가지고 넣잖아? 그럼 다음날 바로 집으로 답장이 온다니까.</div><br>
    <div class="script-line" onclick="seekScriptLine('audioMockPostbox','assets/file02_voice_postbox.mp3',21)">그러면 거기에 접선 날짜랑 시간, 장소가 적혀있어. 안 믿기면 내일 니가 가서 넣어봐.</div>
    </div></div>
@@ -1905,7 +1905,7 @@ const files = [
   {num:15,name:'FILE_14',sub:'탈출 — 대피소로',icon:'🏃',unlocked:true,hidden:true,
    answer:'147-39',
    isTypewriter:true,typed:false,
-   typewriterText:'기억이 돌아오고 있다.\n\n저 얼굴이다.\n눈썹이 없는 검은 생머리의 여자.\n\n내가 이곳에서 히든심볼을 보고 있을 때,\n멀리서 나를 지켜보다가\n순식간에 뒤에서 나를 제압했다.\n\n아무래도 이곳을 빨리 벗어나는게 좋겠다.\n내 기억이 맞다면, 만일의 사태를 대비해\n사건 파일 키트 안쪽 깊은곳에 대피소 주소를 적어 놨다.\n\n일단 그곳으로 대피를 해볼까. 움직이자.',
+   typewriterText:'기억이 돌아오고 있다.\n\n저 얼굴이다.\n눈썹이 없는 검은 생머리의 여자.\n\n내가 이곳에서 히든심볼을 보고 있을 때,\n멀리서 나를 지켜보다가\n순식간에 뒤에서 나를 제압했다.\n\n아무래도 이곳을 빨리 벗어나는게 좋겠다.\n내 기억이 맞다면, 만일의 사태를 대비해\n사건 파일 키트 안쪽 깊은곳에 NCI 본부 주소를 적어 놨다.\n\n일단 그곳으로 대피를 해볼까. 움직이자.',
    content:`<div id="gacha-content"><div class="detail-section"><div class="detail-section-title">▶ 현재 — 실시간 기록</div><div id="typewriterTarget" style="font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:17px;color:#3a2a1a;line-height:1.85;white-space:pre-line;"></div>
    <div id="addrEntryBox" style="display:none;margin-top:16px;padding:14px;border:1px solid #b8a888;background:#f6efe1;border-radius:4px;">
    <div style="color:#8a5a10;font-size:11px;letter-spacing:2px;margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-weight:700;">▶ 주소 입력</div>
@@ -1923,7 +1923,7 @@ const files = [
   // #16 FILE_15 — 본거지 (HIDDEN)
   {num:16,name:'FILE_15',sub:'본거지 — 최종 보고',icon:'🏢',unlocked:true,hidden:true,
    isTypewriter:true,typed:false,
-   typewriterText:'NULL-Z 샘플을 확인했다.\n약물 색깔은 BLUE. 틀림없다.\n\n이제 본거지로 향한다.\n\n저 자가 있는 곳.\n\n모든 기억이 돌아왔다.\n이제 끝낼 시간이다.\n\n최종 보고서를 작성하고\n본부에 제출한다.',
+   typewriterText:'수사에 필요한 정보는 거의 다 모은 것 같다.\n\nBLANK의 마지막 본거지 주소..\n\n사건 파일에 스크랩된 신문기사와 나의 명함 그리고 NCI 본부의 외형을\n\n이용하면 본거지 주소를 알아낼 수 있게끔 숨겨 놓았다.\n\n확인해보자.',
    content:`<div class="detail-section"><div class="detail-section-title">▶ 현재 — 실시간 기록</div><div id="typewriterTarget2" style="font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:17px;color:#3a2a1a;line-height:1.85;white-space:pre-line;"></div></div>`,
    hints:['본거지 건물을 찾아가세요.','건물 주변에서 BLANK의 마크(뇌 모양)가 표시된 입구를 찾아보세요.'],answer:'BLANK IN YOUR AREA',answerText:''},
 
@@ -3080,8 +3080,8 @@ function initAddrInput(){
         inp.disabled=true;
         f.addrSolved=true;saveGameState();
         const t3=document.getElementById('typewriterTarget3');
-        if(t3)typewriterEffect(t3,'대피소 앞에 도착했다.',()=>{
-          f.savedText3='대피소 앞에 도착했다.';saveGameState();
+        if(t3)typewriterEffect(t3,'NCI 본부 앞에 도착했다.',()=>{
+          f.savedText3='NCI 본부 앞에 도착했다.';saveGameState();
           const next=files.find(x=>x.num===16);
           if(next){
             next.hidden=false;saveGameState();renderInventory();
@@ -3195,7 +3195,7 @@ function closeLetterOverlay(){
 }
 
 // ===== 최종 보고서 =====
-const REPORT_FIELD_IDS=['rDrug','rMat1','rMat2','rColor','rOrg','rBoss','rTower','rDoorCode'];
+const REPORT_FIELD_IDS=['rDrug','rMat1','rMat2','rOrg','rBoss','rTower','rDoorCode','rAddr'];
 function renderReport(){
   try{
     const raw=localStorage.getItem('nciReportDraft');
@@ -3227,11 +3227,11 @@ function submitReport(){
     {id:'rDrug',label:'약물 명칭',correct:['NULL-Z','NULLZ']},
     {id:'rMat1',label:'주 재료 ①',correct:materialSet},
     {id:'rMat2',label:'주 재료 ②',correct:materialSet},
-    {id:'rColor',label:'약물 색깔',correct:['BLUE','파랑','파란색']},
     {id:'rOrg',label:'조직 명칭',correct:['BLANK']},
     {id:'rBoss',label:'히든 심볼',correct:['모나리자','MONALISA']},
     {id:'rTower',label:'제조 공장',correct:['MEMORYTOWER','MEMORY TOWER']},
     {id:'rDoorCode',label:'도어락 코드',correct:['FADE','페이드']},
+    {id:'rAddr',label:'본거지 주소',correct:['1234']},
   ];
   let allCorrect=true;let wrongList=[];
   answers.forEach(a=>{
